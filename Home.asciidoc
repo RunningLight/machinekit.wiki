@@ -1,0 +1,4 @@
+Welcome to the machinekit wiki!
+
+
+https://github.com/machinekit/machinekit/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems[Build information and some background]
