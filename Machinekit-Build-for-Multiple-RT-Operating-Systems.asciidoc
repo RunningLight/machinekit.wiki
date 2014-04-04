@@ -646,39 +646,41 @@ If you want to build the emcweb Web UI (--enable-emcweb), you also need these:
 
 === Configuring and Building: The Basic procedure
 
-In case you have an existing `linuxcnc` directory and want to add this
-branch, run this:
+Clone a copy:
 
- $ cd linuxcnc
- $ git remote add machinekit https://github.com/machinekit/machinekit.git
- $ git fetch machinekit
- $ git checkout -b machinekit-master  machinekit/master
+ $ git clone https://github.com/machinekit/machinekit.git
+ $ cd machinekit
 
-To clone a new copy:
+The simplest way to compile and run this package:
 
- $ git clone  --origin machinekit https://github.com/machinekit/machinekit.git [<directory>]
+. Change to the directory containing the package's source code.
 
-The simplest way to compile this package is:
+ $ cd src
 
-. `cd` to the `src` directory under the directory containing the
-     package's source code.
+. Generate the autoconf configuration
 
-. Type `./autogen.sh` to regenerate files necessary for the following steps.
+ $ ./autogen.sh
 
-. Type `./configure` to configure the package for your system.  If
-     you're using `csh` on an old version of System V, you might need
-     to type `sh ./configure` instead to prevent `csh` from trying to
-     execute `configure` itself.
-     Running `configure` takes a while.  While running, it prints some
+. Configure the package for your system.  While running, it prints some
      messages telling which features it is checking for.
 
-. Type `make` to compile the package.
+ $ ./configure
 
-. Type `sudo make setuid` to set permissions.
+. Compile the package.
 
-. Type `source scripts/rip-environment` to set up the environment.
+ $ make
 
-. Type `linuxcnc` to test the software.
+. Set superuser permissions.
+
+ $ sudo make setuid
+
+. Set up the 'run in place' environment.
+
+ $ source scripts/rip-environment
+
+. Test the software.
+
+ $ linuxcnc
 
 
 ==== The Configure script
